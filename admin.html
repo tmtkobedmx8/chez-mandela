@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chez Mandela - Dashboard Staff</title>
+    <meta name="description" content="Chez Mandela - Tableau de bord pour la gestion des commandes.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- New order flash effect -->
+    <div class="new-order-flash" id="newOrderFlash"></div>
+
+    <!-- Demo banner -->
+    <div class="demo-banner" id="demoBanner">
+        Mode Démo - <a href="#" onclick="addDemoOrder(); return false;">Ajouter une commande test</a>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            Chez <span>Mandela</span>
+            <span class="staff-badge">STAFF</span>
+        </div>
+        <div class="header-right">
+            <button class="sound-toggle" id="soundToggle">
+                <span>🔊</span> Son activé
+            </button>
+            <div class="connection-status">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="connectionText">Connecté</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+        <div class="stat">
+            <span class="stat-value" id="pendingCount">0</span>
+            <span class="stat-label">En attente</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="preparingCount">0</span>
+            <span class="stat-label">En cours</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="todayOrders">0</span>
+            <span class="stat-label">Commandes</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="todayRevenue">0 €</span>
+            <span class="stat-label">Chiffre du jour</span>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+        <section class="orders-section">
+            <div class="section-header">
+                <h2 class="section-title">Commandes</h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="active">Actives</button>
+                    <button class="filter-tab" data-filter="pending">En attente <span class="count" id="pendingBadge">0</span></button>
+                    <button class="filter-tab" data-filter="preparing">En préparation</button>
+                    <button class="filter-tab" data-filter="ready">Prêtes</button>
+                    <button class="filter-tab" data-filter="all">Toutes</button>
+                </div>
+            </div>
+            <div class="orders-grid" id="ordersGrid">
+                <div class="empty-state">
+                    <div class="empty-icon">🍺</div>
+                    <p class="empty-text">Aucune commande en cours</p>
+                </div>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Articles populaires</h3>
+                <div id="popularItems">
+                    <p style="color: rgba(245,240,230,0.4); font-size: 0.9rem;">Pas encore de données</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Audio for notifications -->
+    <audio id="notificationSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleRsIC6Pf49qCHwgLp+Ho4YgfBwup5Ozmjh8GB6zn7+yTHgUGr+ry8JcdBAWx7fXzmxwDBLL0+PSaGwICs/f6+JkaAQGz+fv6mRkAALP7/PuYGP//s/z9/JgY//6z/P78mBj+/rT8/vyYGP7+tPz+/JgY/v60/f78mBj+/rT9/v2XGP7+tP3+/ZcY/v60/f79lxj+/rT9/v2XGP7+tP3+/ZcY/v60/f79lxj+/rT9/v2XGP7+tP3+/ZcY/v60/f79lxj+/rT9/v2XGP7+tP3+/ZcY/v60/f79lxj+/rT9/v2XGP/+tP3+/ZcY//60/f79lxj//rT9/v2XGP/+tP3+/ZcY" type="audio/wav">
+    </audio>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
